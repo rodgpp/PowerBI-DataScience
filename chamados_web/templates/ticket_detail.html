@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="card">
+    <h2>Chamado #{{ ticket.id }}</h2>
+    <p><strong>Solicitante:</strong> {{ ticket.requester_name }}</p>
+    <p><strong>Departamento:</strong> {{ ticket.requester_department }}</p>
+    <p><strong>Status:</strong> <span class="status">{{ ticket.status }}</span></p>
+    <p><strong>Descricao:</strong> {{ ticket.description }}</p>
+    <p><strong>Previsao:</strong> {{ ticket.due_date.strftime('%d/%m/%Y') if ticket.due_date else 'Nao informada' }}</p>
+    <p><strong>Inicio:</strong> {{ ticket.started_at.strftime('%d/%m/%Y %H:%M') if ticket.started_at else 'Nao iniciado' }}</p>
+    <p><strong>Fim:</strong> {{ ticket.finished_at.strftime('%d/%m/%Y %H:%M') if ticket.finished_at else 'Nao finalizado' }}</p>
+
+    {% if ticket.attachments_list() %}
+      <h3>Anexos</h3>
+      <ul>
+        {% for attachment in ticket.attachments_list() %}
+          <li><a href="{{ url_for('uploaded_file', filename=attachment) }}">{{ attachment }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h3>Aprovacoes</h3>
+    <ul>
+      {% for approval in approvals %}
+        <li>{{ approval.approver_name }} - {{ approval.decision }} ({{ approval.decided_at.strftime('%d/%m/%Y %H:%M') }})</li>
+      {% else %}
+        <li>Nenhuma decisao registrada.</li>
+      {% endfor %}
+    </ul>
+    <form method="post" action="{{ url_for('approve_ticket', ticket_id=ticket.id) }}" class="inline-form">
+      <input type="text" name="approver_name" placeholder="Nome do aprovador" required>
+      <select name="decision" required>
+        <option value="Aprovado">Aprovado</option>
+        <option value="Reprovado">Reprovado</option>
+      </select>
+      <input type="text" name="comment" placeholder="Comentario opcional">
+      <button type="submit">Registrar decisao</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h3>Etapas do atendimento</h3>
+    <div class="actions">
+      <form method="post" action="{{ url_for('start_ticket', ticket_id=ticket.id) }}">
+        <button type="submit">Iniciar atendimento</button>
+      </form>
+      <form method="post" action="{{ url_for('finish_ticket', ticket_id=ticket.id) }}">
+        <button type="submit">Finalizar atendimento</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Confirmacao do solicitante</h3>
+    <form method="post" action="{{ url_for('requester_approve', ticket_id=ticket.id) }}">
+      <label>
+        Feedback
+        <textarea name="feedback" rows="3"></textarea>
+      </label>
+      <button type="submit">Aprovar entrega</button>
+    </form>
+    <form method="post" action="{{ url_for('requester_reject', ticket_id=ticket.id) }}">
+      <label>
+        Motivo do ajuste
+        <textarea name="feedback" rows="3" required></textarea>
+      </label>
+      <button type="submit" class="secondary">Pedir ajustes</button>
+    </form>
+  </section>
+{% endblock %}
