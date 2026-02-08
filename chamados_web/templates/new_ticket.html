@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="card">
+    <h2>Novo chamado</h2>
+    <form method="post" enctype="multipart/form-data">
+      <div class="grid">
+        <label>
+          Nome do solicitante
+          <input type="text" name="requester_name" required>
+        </label>
+        <label>
+          Departamento
+          <input type="text" name="requester_department" required>
+        </label>
+        <label>
+          E-mail do solicitante
+          <input type="email" name="requester_email">
+        </label>
+        <label>
+          Previsao de atendimento
+          <input type="date" name="due_date">
+        </label>
+        <label>
+          Aprovador 1
+          <input type="text" name="approver_one" required>
+        </label>
+        <label>
+          Aprovador 2
+          <input type="text" name="approver_two" required>
+        </label>
+      </div>
+      <label>
+        Descricao da solicitacao
+        <textarea name="description" rows="5" required></textarea>
+      </label>
+      <label>
+        Anexos (imagens, planilhas, textos)
+        <input type="file" name="attachments" multiple>
+      </label>
+      <button type="submit">Abrir chamado</button>
+    </form>
+  </section>
+{% endblock %}

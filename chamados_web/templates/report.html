@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="card">
+    <h2>Relatorio de chamados</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Solicitante</th>
+          <th>Departamento</th>
+          <th>Status</th>
+          <th>Abertura</th>
+          <th>Previsao</th>
+          <th>Inicio</th>
+          <th>Fim</th>
+          <th>Aprovadores</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ticket in tickets %}
+          <tr>
+            <td>#{{ ticket.id }}</td>
+            <td>{{ ticket.requester_name }}</td>
+            <td>{{ ticket.requester_department }}</td>
+            <td>{{ ticket.status }}</td>
+            <td>{{ ticket.created_at.strftime('%d/%m/%Y') }}</td>
+            <td>{{ ticket.due_date.strftime('%d/%m/%Y') if ticket.due_date else '-' }}</td>
+            <td>{{ ticket.started_at.strftime('%d/%m/%Y') if ticket.started_at else '-' }}</td>
+            <td>{{ ticket.finished_at.strftime('%d/%m/%Y') if ticket.finished_at else '-' }}</td>
+            <td>{{ ticket.approver_one }} / {{ ticket.approver_two }}</td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="9">Nenhum chamado registrado.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

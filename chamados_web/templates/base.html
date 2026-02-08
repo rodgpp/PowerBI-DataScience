@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controle de Chamados</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Controle de Chamados</h1>
+    <nav>
+      <a href="{{ url_for('index') }}">Chamados</a>
+      <a href="{{ url_for('new_ticket') }}">Novo chamado</a>
+      <a href="{{ url_for('reports') }}">Relatórios</a>
+    </nav>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
